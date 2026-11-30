@@ -1,10 +1,10 @@
 (function(){
   'use strict';
-  var KEY='df_promo_seen_v1', DAY=86400000;
+  var KEY='df_promo_seen_v2', DAY=86400000;
   function seenRecently(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
   function markSeen(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
   if(seenRecently())return;
-  var WA='https://wa.me/972502858162?text='+encodeURIComponent('היי דור, ראיתי באתר את המבצע על החבילות. אשמח לבדוק זמינות. תאריך כולל שנה: __, מקום: __');
+  var WA='https://wa.me/972502858162?text='+encodeURIComponent('היי דור, ראיתי באתר את המבצע על חבילת Premium Plus. אשמח לבדוק זמינות. תאריך כולל שנה: __, מקום: __');
   var css='.dfp-back{position:fixed;inset:0;background:rgba(20,16,10,.62);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .35s}'+
   '.dfp-back.on{opacity:1}'+
   '.dfp{position:relative;background:#fff;max-width:400px;width:100%;max-height:92vh;overflow:auto;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.35);direction:rtl;text-align:right;font-family:Assistant,Arial,sans-serif;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}'+
@@ -35,19 +35,20 @@
     var last=document.activeElement;
     var back=document.createElement('div');back.className='dfp-back';
     back.innerHTML='<div class="dfp" role="dialog" aria-modal="true" aria-labelledby="dfp-t">'+
-      '<img src="./assets/site/4dfb930b461788c8-960.webp" alt="חתן וכלה בצילומי זוגיות, צילום חתונה של דור פיינה" width="960" height="640">'+
-      '<span class="dfp-ribbon">מבצע: 2,000 ₪ הנחה</span>'+
+      '<img src="./assets/optimized/64e9160a66f1-960.webp" alt="חתן וכלה בצילומי זוגיות, צילום חתונה של דור פיינה" width="960" height="1436" style="object-position:center 22%">'+
+      '<span class="dfp-ribbon">חוסכים 2,000 ₪</span>'+
       '<button class="dfp-x" type="button" aria-label="סגירת החלון">×</button>'+
-      '<div class="dfp-body"><h2 id="dfp-t">חבילת Premium לחתונה</h2>'+
-      '<p class="dfp-sub"><strong>סטילס, וידאו וכל העריכות + סט 3 אלבומים</strong> · כולל רחפן בתנאי הטסה</p>'+
-      '<ul><li>צלם סטילס מההכנות וצלם סטילס נוסף מצילומי המשפחות באולם</li>'+
-      '<li>צלם וידאו מההכנות, בצילום בשתי מצלמות</li>'+
-      '<li>צילומי רחפן, בכפוף לאפשרות הטסה חוקית ובטוחה ולתנאי המקום ומזג האוויר</li>'+
-      '<li>ליווי מההכנות ועד סיום הצילום בשעות שסוכמו בהצעה</li>'+
-      '<li>כל התמונות בעריכה מקצועית, בגלריה דיגיטלית פרטית — לצפייה, הורדה ושיתוף עם האורחים והחברים, כולל ברשתות</li>'+
-      '<li>הפקת וידאו מלאה: סרט ארוך, סרט מקוצר, קליפ היילייטס ו‑REELS לרשתות</li>'+
-      '<li><strong>אלבום זוגי ושני אלבומי הורים כלולים</strong> — אלבום זוגי 30×60 ס״מ + 2 אלבומי הורים 20×40 ס״מ</li></ul>'+
-      '<div class="dfp-foot"><div class="dfp-price"><s>מחיר רגיל: 11,500 ₪</s><b>9,500 ₪</b><span>כולל מע״מ</span></div>'+
+      '<div class="dfp-body"><h2 id="dfp-t">חבילת Premium Plus</h2>'+
+      '<p class="dfp-sub"><strong>הכול כלול. בלי הפתעות.</strong> · החבילה המלאה ליום החתונה</p>'+
+      '<ul><li>צלם סטילס משלב ההכנות</li>'+
+      '<li>צלם וידאו DSLR משלב ההכנות</li>'+
+      '<li>צלם סטילס נוסף באירוע</li>'+
+      '<li>צילומי רחפן מההכנות + חוץ, בכפוף לאישור הטסה</li>'+
+      '<li>סט 3 אלבומים מעוצבים</li>'+
+      '<li>גלריה דיגיטלית עם זיהוי פנים</li>'+
+      '<li>סרט מלא, קליפ היילייט וריילסים לרשתות</li>'+
+      '<li>צילום ופיתוח מגנטים ללא הגבלה + 10 הגדלות מגנט + 2 בלוק עץ</li></ul>'+
+      '<div class="dfp-foot"><div class="dfp-price"><s>מחיר רגיל: 11,900 ₪</s><b>9,900 ₪</b><span>כולל מע״מ</span></div>'+
       '<a class="dfp-cta" data-lead="promo-popup" href="'+WA+'" target="_blank" rel="noopener">לבדיקת זמינות לתאריך בוואטסאפ</a></div>'+
       '<a class="dfp-more" href="./weddings-prices.html#packages">לכל החבילות והמחירים לאחר הנחה ←</a>'+
       '<p class="dfp-note">בדיקת זמינות אישית. שמירת תאריך רק לאחר סיכום הצעה.</p></div></div>';
