@@ -114,3 +114,8 @@ section{padding:88px 0;scroll-margin-top:100px}.wrap{max-width:1180px;padding:0 
 #packages .pkg .pkg-photo img{object-fit:cover}
 #packages .pkg.featured>.ribbon{width:42%}
 @media(max-width:760px){#packages .wrap>.pkg{grid-template-columns:minmax(0,1fr)}#packages .pkg.featured>.ribbon{width:100%}}
+/* 2026-12: new logo – header only, smaller Instagram on mobile */
+.hero-inner .logo{display:none}
+.unified-brand img{width:220px;height:58px}
+@media(max-width:900px){.unified-brand img{width:190px;height:50px}}
+@media(max-width:760px){.unified-brand img{width:180px;height:46px}.unified-nav .nav-instagram{box-sizing:border-box;width:34px;height:34px;min-width:34px;max-height:34px;min-height:34px;padding:7px;align-self:center;margin-inline-start:auto;order:1}.unified-nav .nav-instagram svg{width:20px;height:20px}.menu-toggle{order:2}}
