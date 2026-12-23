@@ -24,3 +24,5 @@ body.reading-motion *,body.reading-motion *::before,body.reading-motion *::after
 @media(max-width:760px){.unified-nav{position:sticky;top:0}.unified-site section{scroll-margin-top:165px}.unified-nav~.a11y-launch{top:165px}}
 
 .contact-disclosure{font-size:14px;line-height:1.7;max-width:620px;margin:14px auto;color:inherit}.contact-disclosure a{text-decoration:underline;text-underline-offset:3px}.hero-privacy{font-size:13px;color:#fff}.legal-links a[href*="cancellation"]{font-weight:700}
+
+main[tabindex="-1"]:focus{outline:none}
