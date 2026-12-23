@@ -1,11 +1,14 @@
 (function(){
   'use strict';
-  var KEY='df_promo_seen_v3';
+  var KEY='df_promo_seen_v4';
+  /* until the end of 31.12.2026 (Israel time) the picture carries the year-end line; from 1.1.2027 the same picture without it */
+  var YE=Date.now()<Date.parse('2027-01-01T00:00:00+02:00');
+  var IMG='./assets/optimized/'+(YE?'promo-pp-2026.webp':'promo-pp-2027.webp');
   function seenRecently(){try{return sessionStorage.getItem(KEY)==='1';}catch(e){return false;}}
   function markSeen(){try{sessionStorage.setItem(KEY,'1');}catch(e){}}
   if(seenRecently())return;
   var WA='https://wa.me/972502858162?text='+encodeURIComponent('היי דור, ראיתי באתר את המבצע על חבילת Premium Plus. אשמח לבדוק זמינות. תאריך כולל שנה: __, מקום: __');
-  var ALT='חבילת Premium Plus – הכול כלול. בלי הפתעות. צלם סטילס משלב ההכנות, צלם וידאו DSLR משלב ההכנות, צלם סטילס נוסף באירוע, צילומי רחפן מההכנות וחוץ, סט 3 אלבומים מעוצבים, גלריה דיגיטלית עם זיהוי פנים, סרט מלא, קליפ היילייט וריילסים לרשתות, צילום ופיתוח מגנטים ללא הגבלה, 10 הגדלות מגנט ו־2 בלוק עץ. 9,900 ₪ במקום 11,900 ₪, כולל מע״מ. לבדיקת תאריך פנוי בוואטסאפ.';
+  var ALT='חבילת Premium Plus: כל החתונה, חבילה אחת. צלם סטילס משלב ההכנות, צלם וידאו DSLR משלב ההכנות, צלם סטילס נוסף באירוע, צילומי רחפן, מצלמת וידאו נוספת בחופה, 3 אלבומים מעוצבים, גלריה דיגיטלית עם זיהוי פנים, סרט חתונה מלא וסרט מקוצר, קליפ היילייט וריילסים לרשתות, מגנטים ללא הגבלה, ערכת מגנטים לזוג ואפליקציה אישית לזוג. 9,900 ₪ במקום 11,900 ₪, כולל מע״מ.'+(YE?' מחירי 2026 בתוקף עד 1.1.2027.':'')+' לבדיקת תאריך פנוי בוואטסאפ.';
   var css='.dfp-back{position:fixed;inset:0;background:rgba(10,8,6,.72);z-index:9998;display:flex;align-items:center;justify-content:center;padding:12px;opacity:0;transition:opacity .35s}'+
   '.dfp-back.on{opacity:1}'+
   '.dfp{position:relative;line-height:0;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}'+
@@ -24,8 +27,7 @@
     back.innerHTML='<div class="dfp" role="dialog" aria-modal="true" aria-label="מבצע חבילת Premium Plus">'+
       '<button class="dfp-x" type="button" aria-label="סגירת החלון">×</button>'+
       '<a class="dfp-cta" data-lead="promo-popup" href="'+WA+'" target="_blank" rel="noopener">'+
-      '<picture><source media="(max-width:600px)" srcset="./assets/optimized/promo-pp-story.webp" width="1080" height="1920">'+
-      '<img src="./assets/optimized/promo-pp-feed.webp" width="1080" height="1350" alt="'+ALT+'"></picture></a></div>';
+      '<img src="'+IMG+'" width="1080" height="1350" alt="'+ALT+'"></a></div>';
     document.body.appendChild(back);
     requestAnimationFrame(function(){back.classList.add('on');});
     var x=back.querySelector('.dfp-x');x.focus();
