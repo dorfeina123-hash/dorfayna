@@ -42,7 +42,7 @@
   panel.setAttribute('aria-label','העדפות מדידה');
   panel.style.cssText='position:fixed;bottom:80px;left:16px;right:16px;z-index:70;max-height:50dvh;overflow:auto;max-width:520px;margin:auto;padding:18px;background:#fffaf4;color:#2c2926;border:1px solid #826338;border-radius:12px;box-shadow:0 5px 30px #0003;font:15px/1.6 Arial;text-align:right';
   var description=document.createElement('p');
-  description.textContent='האתר מודד ביקורים ולחיצות באמצעות Google Analytics ו-Meta Pixel ועוגיות, כדי לשפר את השירות ולהציג מודעות רלוונטיות. אפשר לכבות את המדידה בכל עת.';
+  description.textContent='האתר מודד ביקורים ולחיצות באמצעות Google Analytics ועוגיות, כדי לשפר את השירות. אפשר לכבות את המדידה בכל עת.';
   description.style.cssText='font-size:15px;color:#2c2926;margin:0 0 12px';
   panel.appendChild(description);
   var privacy=document.createElement('a');privacy.href='./privacy.html';privacy.textContent='פרטיות, עוגיות והשימוש במידע';privacy.style.cssText='display:block;color:#184d36;text-decoration:underline;margin-bottom:12px';panel.appendChild(privacy);
@@ -67,7 +67,7 @@
   var settings=document.createElement('button');settings.type='button';settings.textContent='העדפות מדידה';
   settings.style.cssText='margin:12px;padding:8px 14px;border:1px solid #826338;border-radius:20px;background:transparent;color:inherit;font:13px Arial;cursor:pointer';
   settings.addEventListener('click',function(){panel.hidden=false;panel.querySelector('button').focus();});
-  var notice=document.createElement('p');notice.textContent='האתר משתמש בעוגיות של Google Analytics ו-Meta Pixel למדידה ולפרסום. אפשר לכבות אותן כאן:';
+  var notice=document.createElement('p');notice.textContent='האתר משתמש בעוגיות של Google Analytics למדידה. אפשר לכבות אותן כאן:';
   notice.style.cssText='margin:12px 12px 0;font-size:13px';
   var host=document.querySelector('footer')||document.body;host.appendChild(notice);host.appendChild(settings);
   panel.addEventListener('keydown',function(e){if(e.key==='Escape'){panel.hidden=true;settings.focus();}});
