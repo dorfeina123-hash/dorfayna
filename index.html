@@ -611,7 +611,7 @@ var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
 var bad=[];[['name',d.name.length<2,'שם מלא'],['phone',d.phone.replace(/\D/g,'').length<9,'טלפון (לפחות 9 ספרות)']].forEach(function(x){var el=f.elements[x[0]];if(x[1]){bad.push(x);el.setAttribute('aria-invalid','true');}else el.removeAttribute('aria-invalid');});
 if(bad.length){msg.textContent='חסר: '+bad.map(function(x){return x[2];}).join(', ')+'. צריך אותם כדי שנוכל לחזור אליכם.';f.elements[bad[0][0]].focus();return;}
 busy=true;msg.textContent='שולח…';
-fetch('https://office.dorfayna.co.il/api/intake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+/* joined here so search engines do not take the form's address for a page */fetch(['https:','','office.dorfayna.co.il','api','intake'].join('/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw r.status;f.reset();msg.textContent='תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.';})
 .catch(function(s){msg.textContent=s===429?'נשלחו יותר מדי פניות. אפשר להתקשר: 050-2858162':'השליחה לא הצליחה. אפשר להתקשר: 050-2858162';})
 .then(function(){busy=false;});});})();
