@@ -33,3 +33,13 @@
   font-display: swap;
   src: url(./assets/fonts/assistant-web-4.woff2) format('woff2');
 }
+
+/* the samples site (dorfayna-gallery.pages.dev) loads this file too: its covers are shown whole, never cropped. To undo, delete this block */
+.tiles:has(>.tile>.img){display:block!important;columns:3;column-gap:28px}
+.tiles>.tile:has(>.img){break-inside:avoid;margin:0 0 26px}
+.tiles>.tile>.img{aspect-ratio:auto!important;background:none!important}
+.tiles>.tile>.img img{height:auto!important;object-fit:contain!important}
+.tiles>.tile>.img.col{display:block!important;columns:2;column-gap:4px}
+.tiles>.tile>.img.col img{margin:0 0 4px;break-inside:avoid}
+@media(max-width:900px){.tiles:has(>.tile>.img){columns:2!important;column-gap:18px}}
+@media(max-width:560px){.tiles:has(>.tile>.img){columns:1!important}}
