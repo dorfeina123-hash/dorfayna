@@ -1,5 +1,6 @@
 /* Site assistant: fixed answers + a short event questionnaire that ends in a ready WhatsApp message.
-   No AI, no server: nothing typed here is stored or sent until the visitor presses a WhatsApp button.
+   A typed question (not prices, dates or the questionnaire) is sent to Dor's office, where the model answers from Dor's facts
+   (29.12.2026); nothing is stored there, and if it does not answer the fixed answers below are used.
    The chat shows no prices: price questions lead to the questionnaire and a personal quote.
    Keep package texts in step with wedding-photographer-price.html. */
 (function () {
@@ -157,6 +158,7 @@
     '.da-teaser{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:76;display:flex;align-items:center;gap:6px;max-width:min(320px,calc(100vw - 32px));padding:8px 8px 8px 6px;border:1px solid #d7b66f;border-radius:16px;background:#fffaf4;color:#252525;box-shadow:0 8px 28px #0004;direction:rtl;font-family:Assistant,Arial,sans-serif}' +
     '.da-teaser button{border:0;background:none;color:inherit;cursor:pointer;min-height:44px;font:600 15px/1.45 Assistant,Arial,sans-serif;text-align:right}.da-teaser .da-no{min-width:40px;font-size:22px}' +
     '.da-form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;flex:none}' +
+    '.da-wait{opacity:.6;letter-spacing:3px}' +
     '.da-form input{flex:1;min-width:0;min-height:46px;padding:8px 16px;border:1px solid #bdb4a2;border-radius:24px;background:#fff;color:#222;font:16px Assistant,Arial,sans-serif;text-align:right}' +
     '.da-form input[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:28px}' +
     '.da-form button{min-height:46px;padding:0 20px;border:0;border-radius:24px;background:#191b1a;color:#fff;font:600 15px Assistant,Arial,sans-serif;cursor:pointer}' +
@@ -420,7 +422,33 @@
     if (!lead) cta.hidden = false; /* a question typed after the questionnaire ended */
     var id = match(text), pack = packageIn(text);
     if (pack && (!id || id === 'prices')) return showPackage(pack);
+    if (['prices', 'date', 'hello', 'thanks', 'human'].indexOf(id) < 0 && window.fetch) return smart(text, id);
     answer(id, text);
+  }
+
+  /* a free question: the model in Dor's office answers it; on any failure the fixed answers take over */
+  var SITE_QA = ['https:', '', 'office.dorfayna.co.il', 'api', 'siteqa'].join('/');
+  function history() {
+    return [].slice.call(log.querySelectorAll('.da-msg:not(.da-wait)')).slice(-7, -1).map(function (n) { return { me: n.classList.contains('da-me'), t: n.textContent.slice(0, 400) }; });
+  }
+  function smart(text, id) {
+    var h = history(), wait = say('…'); wait.classList.add('da-wait');
+    var done = false, fallback = function () { if (done) return; done = true; wait.remove(); answer(id, text); };
+    var timer = setTimeout(fallback, 12000);
+    fetch(SITE_QA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text, h: h }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (done) return;
+        if (!(j && j.ok && (j.a || j.dor))) return fallback();
+        done = true; clearTimeout(timer); wait.remove();
+        var ask = { text: 'שליחת השאלה לדור בוואטסאפ', href: waLink('היי דור, הגעתי מהאתר. ' + text), wa: true };
+        if (!j.a) { say('על זה אשמח לענות לכם בעצמי 🙂 שלחו לי את השאלה:'); return menu([ask]); }
+        var m = say(j.a), first = [];
+        if (j.dor) first.push(ask);
+        if (j.lead && !lead) first.push(['בדיקת תאריך והצעה אישית', function () { startLead(null, true); }]);
+        followUp(first); reveal(m);
+      })
+      .catch(fallback);
   }
 
   form.addEventListener('submit', function (e) {
