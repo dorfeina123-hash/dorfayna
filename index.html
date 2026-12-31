@@ -669,6 +669,23 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
 @media(prefers-reduced-motion:reduce){.sticky-bar{transition:none}}
 </style>
+<style id="hero-2027">
+/* the opening video stays; the title and a small button sit low, so the faces stay clear */
+.hero .logo,.hero .sub,.hero .tag,.hero .scroll-hint,.hero-work-link{display:none!important}
+.hero::after{background:linear-gradient(180deg,rgba(18,15,12,.42) 0,rgba(18,15,12,0) 17%,rgba(18,15,12,0) 44%,rgba(18,15,12,.66) 59%,rgba(18,15,12,.88) 100%)!important}
+.hero{min-height:100svh!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important}
+.hero .hero-inner{max-width:none!important;width:100%!important;padding:0 22px 96px!important;margin:0!important;text-align:right!important;box-sizing:border-box}
+.hero h1{font-size:clamp(1.6rem,9.2vw,2.6rem)!important;line-height:1.1!important;font-weight:400!important;letter-spacing:-.015em!important;margin:0 0 14px!important;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 26px rgba(0,0,0,.55)!important;text-align:right!important}
+.hero .hero-trust{margin:0 0 18px!important;font-size:clamp(.82rem,3.75vw,1.05rem)!important;white-space:nowrap;text-align:right!important}
+.hero .hero-cta{display:block!important;margin:0!important;text-align:right!important}
+.hero .hero-cta .btn{display:inline-flex!important;align-items:center;width:auto!important;min-height:46px!important;padding:0 24px!important;font-size:1rem!important;margin:0!important}
+.hero .hero-privacy{margin:10px 0 0!important;text-align:right!important;max-width:none!important}
+@media(min-width:761px){
+.hero::after{background:linear-gradient(180deg,rgba(18,15,12,.5) 0,rgba(18,15,12,.05) 20%,rgba(18,15,12,0) 45%,rgba(18,15,12,.66) 68%,rgba(18,15,12,.9) 100%)!important}
+.hero .hero-inner{padding:0 5vw 44px!important}.hero h1{font-size:clamp(3rem,4.4vw,4.6rem)!important;margin-bottom:16px!important;white-space:nowrap}
+}
+@media(min-width:761px) and (max-height:520px){.hero h1{font-size:2rem!important;margin-bottom:8px!important}.hero .hero-inner{padding-bottom:20px!important}.hero .hero-trust{margin-bottom:12px!important}}
+</style>
 <script>
 (function(){
   var v=document.querySelector('.hero-video');
