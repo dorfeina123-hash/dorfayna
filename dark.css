@@ -1,0 +1,39 @@
+/* The dark look of the quotes and the office, on the whole site (2.1.2027). Loaded last. Screen only.
+   The high-contrast mode of the accessibility menu stays black on white. To go back: remove the dark.css line from the pages. */
+@media screen{
+html:has(body:not(.reading-contrast)){background:#0d0c0e;color-scheme:dark}
+body:not(.reading-contrast){--bg:#0d0c0e;--card:#1b191e;--paper:#0d0c0e;--ink:#f6f1e7;--muted:#c9c2b6;--line:#ffffff24;--gold:#e6b85c;--gold-soft:#ffd98a;--gl:linear-gradient(180deg,#2a2830,#19181d);color:#f6f1e7;background:radial-gradient(70% 900px at 0 1500px,#3a2a5c55,#3a2a5c00),radial-gradient(70% 900px at 100% 5200px,#4a361b55,#4a361b00),radial-gradient(70% 900px at 0 9000px,#3a2a5c55,#3a2a5c00),#0d0c0e}
+body:not(.reading-contrast) :is(section,main,article,section.moments,section#packages,.gallery,.about,.albums,.examples,.events,.tst,.selected-films,.site-faq,.my-app,.booking-process):not(.hero,.cta,.lf-box,.review-card,.pkg,.card){background-color:transparent!important;background-image:none;border-color:#ffffff14}
+body:not(.reading-contrast) :is(h1,h2,h3,h4,b,strong,summary,label,legend,caption,th,.sec-title,.package-title):not(.hero *,.btn *,.button *,.ribbon){color:#f6f1e7}
+body:not(.reading-contrast) :is(p,li,td,dd,dt,small,figcaption,.sec-lead,.lead,.package-for,.mo-hint,.booth-hint,.note,.vat,.lf-sub):not(.hero *,.btn *,.button *){color:#d3ccc0}
+body:not(.reading-contrast) :is(.eyebrow,.sign,.review-stars,.review-mark,.review-author,.booking-process li::marker,.pkg li:before):not(.hero *){color:#e6b85c}
+body:not(.reading-contrast) :is(main,section,footer,.legal-page,.wrap) a:not([class*=btn],[class*=button],.package-inquiry,.hero *,.lcard,.sticky-bar,.nav-phone){color:#f0cd86}
+body:not(.reading-contrast) :is(.pkg,.lf-box,.review-card,.lcard,.card,.my-app .feats i,.booth,.photo-booth,.comparison-scroll,.albums-note,.sales-dialog,.price-card,.faq details,.box,.panel){background:var(--gl);border:1px solid #ffffff24;border-radius:20px;box-shadow:0 12px 34px #0006;color:#d3ccc0}
+body:not(.reading-contrast) .pkg.featured{border-color:#e6b85c}
+body:not(.reading-contrast) :is(.addon,.addon b,.package-difference,.package-difference strong){color:#e9e2d6}body:not(.reading-contrast) :is(.addon,.package-difference){background:#ffffff0d;border-radius:12px}body:not(.reading-contrast) .package-difference{border-inline-start-color:#e6b85c}
+body:not(.reading-contrast) :is(.btn-gold,.package-inquiry,.button:not(.outline,.secondary,.ghost)):not(.hero .btn-gold){background:linear-gradient(180deg,#f0cd86,#cfa04a);color:#1b1407!important;border-color:#f0cd86;box-shadow:0 6px 22px #e6b85c33}
+body:not(.reading-contrast) .btn-outline:not(.hero *){background:#16151a;color:#f0dbb0;border:1px solid #e6b85c}
+body:not(.reading-contrast) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){background:#121115!important;border:1px solid #ffffff3d!important;color:#f6f1e7!important;border-radius:12px}
+body:not(.reading-contrast) :is(.faq-list details){border-color:#ffffff24}
+body:not(.reading-contrast) :is(.cta,footer){background:#0a090b}
+body:not(.reading-contrast) .sticky-bar{background:#16151af2;color:#f6f1e7;border:1px solid #e6b85c}body:not(.reading-contrast) .sticky-bar svg{color:#4fd08a}
+body:not(.reading-contrast) .mo-btn{background:#16151ae6;color:#f6f1e7;border:1px solid #ffffff3d}
+body:not(.reading-contrast) a:focus-visible,body:not(.reading-contrast) button:focus-visible,body:not(.reading-contrast) summary:focus-visible,body:not(.reading-contrast) input:focus-visible{outline-color:#8fc1ff!important}
+@media(max-width:760px){body.editorial:not(.reading-contrast) .unified-nav>div{background:#16151a}body.editorial:not(.reading-contrast) .unified-nav>div a{color:#f6f1e7;border-color:#ffffff1f}}
+body:not(.reading-contrast) .my-app .feats span,body:not(.reading-contrast) .my-app .lead{color:#d3ccc0}
+body:not(.reading-contrast) .booth-feature{background:var(--gl);border:1px solid #ffffff24;border-radius:20px;box-shadow:0 12px 34px #0006}
+body:not(.reading-contrast) .my-app .phone{background:#000;border:1px solid #ffffff2e;box-shadow:0 30px 60px #000a,0 0 50px #e6b85c1f}body:not(.reading-contrast) .my-app .scr{background:#0d0c0e;padding:0;overflow:hidden}
+.my-app .scr img{display:block;width:100%;height:auto}
+body:not(.reading-contrast) .lf-box a{color:#f0cd86!important}
+body:not(.reading-contrast) .lcard .ic{background:#16151a;border:1px solid #e6b85c80}
+body:not(.reading-contrast) .sales-dock{background:#16151af2;border-color:#ffffff24}body:not(.reading-contrast) .sales-dock .outline{background:#0d0c0e;color:#f0dbb0;border:1px solid #e6b85c}
+body:not(.reading-contrast) :is(.steps li,.tab:not([aria-selected=true]),.tabs~p.note,.opt,.bar){background:#1b191e;border-color:#ffffff24}body:not(.reading-contrast) .opt[aria-checked=true]{background:#3a2f1c;border-color:#e6b85c}body:not(.reading-contrast) .tab[aria-selected=true]{background:#e6b85c;border-color:#e6b85c;color:#1b1407}body:not(.reading-contrast) .tab[aria-selected=true] span{color:#1b1407}body:not(.reading-contrast) .bar .btn.ghost{background:#16151a;color:#f0dbb0;border:1px solid #e6b85c}body:not(.reading-contrast) .bar .btn.wa{background:#157a3e}body:not(.reading-contrast) .opt .num{color:#f0cd86}body:not(.reading-contrast) .opt:not([aria-checked=true]) .tick{visibility:hidden}
+body:not(.reading-contrast) .brand:not(.unified-nav *,header *){color:#f6f1e7!important}body:not(.reading-contrast) .back{color:#c9c2b6!important}
+body:not(.reading-contrast) :is(.mo-track figure,.mo-car figure,figure,.tile,.photo){background-color:#1b191e}body:not(.reading-contrast) .price-reveal{background:#16151a;color:#f0dbb0;border-color:#e6b85c}body:not(.reading-contrast) .price-reveal:hover{background:#2a2419}
+body:not(.reading-contrast) :is(.price,.price .num,.price .cur){color:#ffd98a}body:not(.reading-contrast) .price span[style*=color]{color:#e6b85c!important}
+body:not(.reading-contrast) .da-panel{background:#121115;color:#f6f1e7;border-color:#ffffff2e}body:not(.reading-contrast) .da-bot{background:#242229;border-color:#ffffff1f;color:#f6f1e7}body:not(.reading-contrast) .da-me{background:#4a3a1c;color:#f6f1e7}body:not(.reading-contrast) :is(.da-form,.da-cta){background:#1b191e;border-color:#ffffff1f}body:not(.reading-contrast) :is(.da-opts button,.da-opts a,.da-b):not(.da-go,.da-wa){background:#1b191e;color:#f0dbb0;border-color:#e6b85c80}body:not(.reading-contrast) .da-teaser{background:#1b191e;color:#f6f1e7}body:not(.reading-contrast) .da-teaser button{color:#f6f1e7;background:transparent}
+body:not(.reading-contrast) :is(.a11y-dialog,dialog:not(.dfp-back),.sales-dialog){background:#1b191e;color:#f6f1e7;border-color:#e6b85c80}body:not(.reading-contrast) :is(.a11y-controls button,.a11y-dialog [data-action=close]){background:#26242b;color:#f6f1e7;border-color:#ffffff3d}body:not(.reading-contrast) .a11y-dialog a{color:#f0cd86}
+body.reading-contrast .unified-nav a:not(.nav-phone){color:#fff!important}
+/* the phone: the question button is a small circle, so it does not cover the text above the WhatsApp bar */
+@media(max-width:760px){.da-launch{width:48px;min-height:48px!important;height:48px;padding:0!important;justify-content:center;border-radius:50%!important}.da-launch>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+}
